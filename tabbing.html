@@ -1,0 +1,279 @@
+<html>
+
+<head>
+    <title>Tabbing System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <style>
+        body {
+            background-color: gray;
+            box-sizing: border-box;
+            padding: 20px;
+        }
+
+        * {
+            padding: 0;
+            margin: 0;
+            font-family: sans-serif;
+
+        }
+
+        .main {
+            max-width: 1100px;
+            /* border: solid red 1px; */
+            margin: auto;
+            background-color: white;
+            border-radius: 5px;
+        }
+
+        .header {
+            max-width: 100%;
+            padding: 10px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background-color: black;
+            border-radius: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            overflow: hidden;
+            box-shadow: inset (0px 0px 10px 10px gray);
+        }
+
+        .tabs button {
+            padding: 5px 20px;
+            border-radius: 5px;
+            background-color: rgb(67, 65, 65);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .arrowbtn {
+            color: rgb(126, 124, 124);
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .imgsection {
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .imgsection img {
+            width: 100%;
+            object-fit: cover;
+            height: 400px;
+        }
+
+        .nature {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            /* display: none; */
+        }
+
+        .books,
+        .forests,
+        .rivers,
+        .waterfalls,
+        .lights,
+        .mountains,
+        .animals,
+        .arts,
+        .history,
+        .music,
+        .space,
+        .technology,
+        .science,
+        .travel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            display: none;
+        }
+
+        .tabs button.active {
+            background-color: white;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <section class="header">
+            <button class="arrowbtn" onclick="goPrev()"><i class="fa-solid fa-angle-left"></i></button>
+            <div class="tabs">
+                <button class="tab-btn active">Nature</button>
+                <button class="tab-btn">Books</button>
+                <button class="tab-btn">Forests</button>
+                <button class="tab-btn">Rivers</button>
+                <button class="tab-btn">Waterfalls</button>
+                <button class="tab-btn">Lights</button>
+                <button class="tab-btn">Mountains</button>
+                <button class="tab-btn">Animals</button>
+                <button class="tab-btn">Arts</button>
+                <button class="tab-btn">History</button>
+                <button class="tab-btn">Music</button>
+                <button class="tab-btn">Space</button>
+                <button class="tab-btn">Technology</button>
+                <button class="tab-btn">Science</button>
+                <button class="tab-btn">Travel</button>
+            </div>
+            <button class="arrowbtn" onclick="goNext()"><i class="fa-solid fa-angle-right"></i></button>
+        </section>
+        <section class="imgsection">
+            <div class="nature">
+                <img src="images/pexels-photo-3225517.jpeg" alt="">
+                <img src="images/pexels-photo-1366909 (1).jpeg" alt="">
+                <img src="images/pexels-photo-733860.jpeg" alt="">
+
+            </div>
+
+            <div class="books">
+                <img src="images/books-book-pages-read-literature-159866.jpeg" alt="">
+                <img src="images/books-bookstore-book-reading-159711.jpeg" alt="">
+                <img src="images/pexels-photo-164821.jpeg" alt="">
+
+            </div>
+
+            <div class="forests">
+                <img src="images/pexels-photo-38136.jpeg" alt="">
+                <img src="images/forest-trees-perspective-bright-957024.jpeg" alt="">
+                <img src="images/pexels-photo-142497.jpeg" alt="">
+
+            </div>
+
+            <div class="rivers">
+                <img src="images/pexels-photo-709552.jpeg" alt="">
+                <img src="images/pexels-photo-355288.jpeg" alt="">
+                <img src="images/pexels-photo-788200 (1).jpeg" alt="">
+
+            </div>
+
+            <div class="waterfalls">
+                <img src="images/pexels-photo-327394.jpeg" alt="">
+                <img src="images/pexels-photo-358457.jpeg" alt="">
+                <img src="images/pexels-photo-414061.jpeg" alt="">
+
+            </div>
+
+            <div class="lights">
+                <img src="images/pexels-photo-301673.jpeg" alt="">
+                <img src="images/pexels-photo-954929.jpeg" alt="">
+                <img src="images/pexels-photo-1146562.jpeg" alt="">
+
+            </div>
+
+            <div class="mountains">
+                <img src="images/mountains-clouds-forest-fog.jpg" alt="">
+                <img src="images/pexels-photo-691668.jpeg" alt="">
+                <img src="images/pexels-photo-772803.jpeg" alt="">
+
+            </div>
+
+            <div class="animals">
+                <img src="images/elephant-cub-tsavo-kenya-66898.jpeg" alt="">
+                <img src="images/horse-herd-fog-nature-52500.jpeg" alt="">
+                <img src="images/kittens-cat-cat-puppy-rush-45170.jpeg" alt="">
+
+            </div>
+
+            <div class="arts">
+                <img src="images/pexels-photo-1585325.jpeg" alt="">
+                <img src="images/pexels-photo-1570264.jpeg" alt="">
+                <img src="images/pexels-photo-1209843.jpeg" alt="">
+
+            </div>
+
+            <div class="history">
+                <img src="images/stonehenge-architecture-history-monolith-161798.jpeg" alt="">
+                <img src="images/renaissance-schallaburg-figures-facade.jpg" alt="">
+                <img src="images/pexels-photo-2402926.jpeg" alt="">
+
+            </div>
+
+            <div class="music">
+                <img src="images/pexels-photo-144429.jpeg" alt="">
+                <img src="images/pexels-photo-167092.jpeg" alt="">
+                <img src="images/pexels-photo-1010519.jpeg" alt="">
+
+            </div>
+
+            <div class="space">
+                <img src="images/earth-soil-creep-moon-lunar-surface-87009.jpeg" alt="">
+                <img src="images/moon-landing-apollo-11-nasa-buzz-aldrin-41162.jpeg" alt="">
+                <img src="images/pexels-photo-796206.jpeg" alt="">
+
+            </div>
+
+            <div class="technology">
+                <img src="images/pexels-photo (1).jpg" alt="">
+                <img src="images/pexels-photo-63703.jpeg" alt="">
+                <img src="images/pexels-photo-257904.jpeg" alt="">
+
+            </div>
+
+            <div class="science">
+                <img src="images/pexels-photo-256262.jpeg" alt="">
+                <img src="images/pexels-photo-414860 (1).jpeg" alt="">
+                <img src="images/pexels-photo-2280571.jpeg" alt="">
+
+            </div>
+
+            <div class="travel">
+                <img src="images/pexels-photo-2245436.jpg" alt="">
+                <img src="images/pexels-photo-2087391.jpeg" alt="">
+                <img src="images/pexels-photo-1008155.jpeg" alt="">
+
+            </div>
+        </section>
+
+    </div>
+
+</body>
+<script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const sections = document.querySelectorAll(".imgsection > div");
+
+    buttons.forEach((button, index) => {
+
+        button.addEventListener("click", () => {
+
+            // Remove active from all buttons
+            buttons.forEach(btn => btn.classList.remove("active"));
+
+            // Hide all sections
+            sections.forEach(section => section.style.display = "none");
+
+            // Add active to clicked button
+            button.classList.add("active");
+
+            // Show section with SAME INDEX
+            sections[index].style.display = "grid";
+
+        });
+
+    });
+
+    const tabs = document.querySelector(".tabs");
+    const goNext = () => {
+        tabs.scrollBy({
+            left: 200, behavior: "smooth"
+        });
+    };
+
+    
+    const goPrev = () => {
+        tabs.scrollBy({
+            left: -200, behavior: "smooth"
+        });
+    };
+</script>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Notes App</title>
+    <style>
+        body{
+            background:#050c3b;
+            font-family:sans-serif;
+            margin:0;
+            padding:20px;
+        }
+
+        .top{
+            display:flex;
+            justify-content:flex-end;
+            margin-bottom:20px;
+        }
+
+        button{
+            padding:10px 15px;
+            cursor:pointer;
+            border:none;
+            background:black;
+            color:white;
+        }
+
+        .notes{
+            display:flex;
+            flex-wrap:wrap;
+            gap:50px;
+        }
+
+        .note{
+            width:250px;
+            height:250px;
+            background:white;
+            box-shadow:0 0 5px gray;
+            position:relative;
+        }
+
+        .note textarea{
+            width:100%;
+            height:100%;
+            border:none;
+            outline:none;
+            padding:10px;
+            resize:none;
+        }
+
+        .delete{
+            position:absolute;
+            top:5px;
+            right:5px;
+            background:#050c3b;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top">
+    <button onclick="addNote()">+ Add Note</button>
+</div>
+
+<div class="notes" id="notes"></div>
+
+<script>
+
+let notesContainer = document.getElementById("notes");
+
+// Load saved notes
+window.onload = function(){
+    let savedNotes = JSON.parse(localStorage.getItem("notes")) || [];
+    savedNotes.forEach(note => createNote(note));
+};
+
+function addNote(){
+    createNote("");
+}
+
+function createNote(text){
+    let note = document.createElement("div");
+    note.classList.add("note");
+
+    let textarea = document.createElement("textarea");
+    textarea.value = text;
+
+    let delBtn = document.createElement("button");
+    delBtn.innerText = "X";
+    delBtn.classList.add("delete");
+
+    delBtn.onclick = function(){
+        note.remove();
+        saveNotes();
+    };
+
+    textarea.oninput = saveNotes;
+
+    note.appendChild(textarea);
+    note.appendChild(delBtn);
+    notesContainer.appendChild(note);
+
+    saveNotes();
+}
+
+function saveNotes(){
+    let allText = document.querySelectorAll("textarea");
+    let data = [];
+
+    allText.forEach(textarea => {
+        data.push(textarea.value);
+    });
+
+    localStorage.setItem("notes", JSON.stringify(data));
+}
+
+</script>
+
+</body>
+</html>
